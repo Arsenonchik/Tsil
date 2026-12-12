@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="hy">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ԾԻԼ | Կենտրոնացում</title>
+
+
+    <link rel="stylesheet" href="css/style.css">
+    <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+</head>
+
+
+<body>
+
+
+<div class="app">
+
+
+
+<!-- =========================
+        HEADER
+========================= -->
+
+
+<header class="header">
+
+    <img
+        class="logo"
+        src="assets/logo.jpg"
+        alt="ԾԻԼ">
+
+    <p>
+        Հայկական ֆոկուսի ծրագիր
+    </p>
+
+</header>
+
+
+
+
+<!-- =========================
+        FOCUS TIMER
+========================= -->
+
+<section class="page" id="focusPage">
+
+
+    <!-- այստեղ քո ֆոկուս timer-ը -->
+    <!-- ծառի աճը -->
+    <!-- ծառի ընտրությունը -->
+
+
+
+<section class="focus-box">
+
+
+    <div class="timer">
+
+
+        <svg width="260" height="260">
+
+
+            <circle
+                class="circle-bg"
+                cx="130"
+                cy="130"
+                r="110">
+            </circle>
+
+
+
+            <circle
+                class="circle-progress"
+                cx="130"
+                cy="130"
+                r="110">
+            </circle>
+
+
+        </svg>
+
+
+
+
+    <div class="time">
+
+    <span id="minutes">25</span><span class="colon">:</span><span id="seconds">00</span>
+
+</div>
+
+
+
+
+
+    <button id="start">
+
+        ՍԿՍԵԼ
+
+    </button>
+
+
+
+</section>
+
+
+
+
+
+
+
+<!-- =========================
+        TREE GROWING
+========================= -->
+
+
+<section class="growth-section">
+
+
+    <h2>
+        Քո ծառը
+    </h2>
+
+
+
+
+    <div class="growth-card">
+
+
+
+        <img
+            id="currentTree"
+            src="assets/trees/masreni/seed.jpg"
+            alt="Աճող ծառ">
+
+
+
+
+
+        <h3 id="treeTitle">
+
+            Մասրենի
+
+        </h3>
+
+
+
+
+        <p id="treeStage">
+
+            🌱 Ծիլ
+
+        </p>
+
+
+
+
+    </div>
+
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- =========================
+        TREE SELECT
+========================= -->
+
+
+<section class="trees">
+
+
+<h2>
+    Ընտրիր ծառը
+</h2>
+
+
+
+
+<div class="tree-list">
+
+
+
+
+
+<!-- MASRENI -->
+
+
+<div class="tree active"
+     data-tree="masreni"
+     data-time="25">
+
+
+<img src="assets/trees/masreni/fruit.jpg"
+     alt="Մասրենի">
+
+
+<h3>
+    Մասրենի
+</h3>
+
+
+<p>
+    25 րոպե
+</p>
+
+
+</div>
+
+
+
+
+
+
+
+<!-- TSIRANI -->
+
+
+<div class="tree"
+     data-tree="tsirani"
+     data-time="60">
+
+
+<img src="assets/trees/tsirani/fruit.jpg"
+     alt="Ծիրանենի">
+
+
+<h3>
+    Ծիրանենի
+</h3>
+
+
+<p>
+    1 ժամ
+</p>
+
+
+</div>
+
+
+
+
+
+
+
+<!-- NRNENI -->
+
+
+<div class="tree"
+     data-tree="nrneni"
+     data-time="90">
+
+
+<img src="assets/trees/nrneni/fruit.jpg"
+     alt="Նռնենի">
+
+
+<h3>
+    Նռնենի
+</h3>
+
+
+<p>
+    1 ժամ 30 րոպե
+</p>
+
+
+</div>
+
+
+
+
+
+</div>
+
+
+</section>
+
+
+
+
+</section>
+
+
+
+
+<!-- =========================
+        TREE INFORMATION POPUP
+========================= -->
+
+
+<div class="popup" id="treePopup">
+
+
+<div class="popup-content">
+
+
+<button id="closePopup">
+
+×
+
+
+</button>
+
+
+
+
+<img
+id="popupTreeImage"
+src=""
+alt="Ծառ">
+
+
+
+
+
+<h2 id="popupTitle">
+
+</h2>
+
+
+
+<p id="popupText">
+
+</p>
+
+
+
+
+<button id="selectTreeButton">
+
+Ընտրել ծառը
+
+</button>
+
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- =========================
+        WATER POPUP
+========================= -->
+
+
+<div class="popup" id="waterPopup">
+
+
+<div class="popup-content">
+
+
+<h2>
+
+💧 Ջրիր ծառը
+
+</h2>
+
+
+
+<p>
+
+Քո ծառը ջուր է ուզում։
+
+</p>
+
+
+
+
+<button id="waterButton">
+
+Ջրել
+
+</button>
+
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- =========================
+        TREE FAILED POPUP
+========================= -->
+
+
+<div class="popup" id="failedPopup">
+
+
+<div class="popup-content">
+
+
+<h2>
+
+🥀 Ծառը չորացավ
+
+</h2>
+
+
+
+<p id="failedText">
+    Դու կորցրեցիր այս ֆոկուսը։
+</p>
+
+
+
+<button id="restartButton">
+
+Նորից սկսել
+
+</button>
+
+
+
+</div>
+
+
+</div>
+
+<!-- =========================
+        TREE COMPLETE POPUP
+========================= -->
+
+
+<div class="popup" id="successPopup">
+
+
+<div class="popup-content">
+
+
+<h2>
+
+🌳 Ծառը մեծացավ
+
+</h2>
+
+
+
+<img id="successTreeImage"
+src=""
+alt="Աճած ծառ">
+
+
+
+<p id="successText">
+
+</p>
+
+
+
+<button id="closeSuccess">
+
+Հիանալի
+
+</button>
+
+
+
+</div>
+
+
+</div>
+
+<section class="page" id="gardenPage">
+
+
+    <h2>
+        🌳 Իմ այգին
+    </h2>
+
+
+    <div class="garden-grid">
+
+
+        <div class="garden-card">
+
+            <img src="assets/trees/masreni/fruit.jpg">
+
+            <h3>
+                Մասրենի
+            </h3>
+
+            <p>
+                <span id="masreniCount">0</span>
+                հատ
+            </p>
+
+        </div>
+
+
+
+        <div class="garden-card">
+
+            <img src="assets/trees/tsirani/fruit.jpg">
+
+            <h3>
+                Ծիրանենի
+            </h3>
+
+            <p>
+                <span id="tsiraniCount">0</span>
+                հատ
+            </p>
+
+        </div>
+
+
+
+
+        <div class="garden-card">
+
+            <img src="assets/trees/nrneni/fruit.jpg">
+
+            <h3>
+                Նռնենի
+            </h3>
+
+            <p>
+                <span id="nrneniCount">0</span>
+                հատ
+            </p>
+
+        </div>
+
+
+
+
+        <div class="garden-card">
+
+            <img src="assets/trees/dry.jpg">
+
+            <h3>
+                Չորացած
+            </h3>
+
+            <p>
+                <span id="dryCount">0</span>
+                հատ
+            </p>
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+<!-- =====================================
+        LEVELS PAGE
+====================================== -->
+<section class="page" id="mapPage">
+
+    <div class="map-header">
+        <h1>ՔԱՐՏԵԶ</h1>
+        <p>Բացահայտիր Հայաստանի խաչքարերը</p>
+    </div>
+
+    <div id="map"></div>
+
+</section>
+
+
+
+<!-- Popup -->
+
+<div class="popup" id="stoneMapPopup">
+
+    <div class="popup-content">
+
+        <button id="closeMapPopup">×</button>
+
+        <img id="mapStoneImage">
+
+        <h2 id="mapStoneTitle"></h2>
+
+        <p id="mapStoneLocation"></p>
+
+        <p id="mapStoneText"></p>
+
+    </div>
+
+</div>
+<section class="page" id="levelPage">
+
+    <div class="levels-header">
+        <h1>ՄԱԿԱՐԴԱԿՆԵՐ</h1>
+        <p>Բացահայտիր հայկական խաչքարերի աշխարհը</p>
+    </div>
+
+
+    <div id="levelsContainer">
+
+
+        <!-- LEVEL 1 -->
+        <div class="level-card" data-level="1">
+
+            <div class="level-number">
+                1
+            </div>
+
+            <div class="level-image">
+
+                <img src="assets/levels/level1/cover.jpg">
+
+                <div class="lock">
+                    🔒
+                </div>
+
+            </div>
+
+            <div class="level-info">
+
+                <h2>LEVEL 1․ ՎԱՂ ՇՐՋԱՆ</h2>
+
+                <p class="level-description">
+                    Միակտոր, կլորացված վերնամաս
+                </p>
+
+                <p>
+                    📍 Գառնի, Գեղարքունիք, Վայող Ձոր
+                </p>
+
+                <p>
+                    ⏱ 25 րոպե
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- LEVEL 2 -->
+
+        <div class="level-card" data-level="2">
+
+            <div class="level-number">
+                2
+            </div>
+
+            <div class="level-image">
+
+                <img src="assets/levels/level2/cover.jpg">
+
+                <div class="lock">
+                    🔒
+                </div>
+
+            </div>
+
+            <div class="level-info">
+
+                <h2>LEVEL 2․ ՈՐՄՆԱՓԱԿ</h2>
+
+                <p class="level-description">
+                    Մատուռանման կառույցի մեջ
+
+                </p>
+
+                <p>
+                    📍 Հաղպատ, Սանահին, Եղեգիս
+                </p>
+
+                <p>
+                    ⏱ 2+ ժամ
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- LEVEL 3 -->
+
+        <div class="level-card" data-level="3">
+
+            <div class="level-number">
+                3
+            </div>
+
+            <div class="level-image">
+
+                <img src="assets/levels/level3/cover.jpg">
+
+                <div class="lock">
+                    🔒
+                </div>
+
+            </div>
+
+            <div class="level-info">
+
+                <h2>LEVEL 3․ ԱՍԵՂՆԱԳՈՐԾ</h2>
+
+                <p class="level-description">
+
+                    Գրանիտե ասեղնագործություն
+
+                </p>
+
+                <p>
+                    📍 Գոշավանք, Նորավանք, Կեչառիս
+                </p>
+
+                <p>
+                    ⏱ 6+ ժամ
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- LEVEL 4 -->
+
+        <div class="level-card" data-level="4">
+
+            <div class="level-number">
+                4
+            </div>
+
+            <div class="level-image">
+
+                <img src="assets/levels/level4/cover.jpg">
+
+                <div class="lock">
+                    🔒
+                </div>
+
+            </div>
+
+            <div class="level-info">
+
+                <h2>LEVEL 4․ «ԱՄԵՆԱՓՐԿԻՉ»</h2>
+
+                <p class="level-description">
+
+                    Քրիստոսի խաչելիության պատկերով
+
+                </p>
+                <p>
+                    ⏱ 12+ ժամ
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- LEVEL 5 -->
+
+        <div class="level-card" data-level="5">
+
+            <div class="level-number">
+                5
+            </div>
+
+            <div class="level-image">
+
+                <img src="assets/levels/level5/cover.jpg">
+
+                <div class="lock">
+                    🔒
+                </div>
+
+            </div>
+
+            <div class="level-info">
+
+                <h2>LEVEL 5․ ԽԱՉՔԱՐԱՅԻՆ «ՃԵՄԱՐԱՆ»</h2>
+
+                <p class="level-description">
+
+                    Խոշոր դաշտեր և համալիրներ
+
+                </p>
+
+                <p>
+                    📍 Նորատուս Մաքենիս, Հայրավանք
+                </p>
+
+                <p>
+                    ⏱ 20+ ժամ
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- LEVEL 6 -->
+
+
+
+        </div>
+
+
+    </div>
+
+</section>
+
+<!-- =====================================
+        LEVEL IMAGE POPUP
+====================================== -->
+
+<div class="popup" id="levelImagePopup">
+
+    <div class="popup-content">
+
+        <button id="closeLevelImagePopup">
+            ×
+        </button>
+
+        <img
+        id="bigLevelImage"
+        src=""
+        alt="Մակարդակ">
+
+        <h2 id="bigLevelTitle"></h2>
+
+    </div>
+
+</div>
+
+<!-- =====================================
+        LOCK POPUP
+====================================== -->
+
+<div class="popup" id="levelLockedPopup">
+
+    <div class="popup-content">
+
+        <h2>
+            🔒 Մակարդակը փակ է
+        </h2>
+
+        <p id="lockRequirement">
+
+        </p>
+
+        <button id="closeLevelPopup">
+
+            Փակել
+
+        </button>
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================
+        LEVEL DETAILS PAGE
+====================================== -->
+
+<section class="page" id="levelDetailsPage">
+
+    <button id="backLevels">
+
+        ← Վերադառնալ
+
+    </button>
+
+    <h1 id="levelTitle">
+
+    </h1>
+
+
+    <div class="stones-grid" id="stonesGrid">
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================
+        STONE POPUP
+====================================== -->
+
+<div class="popup" id="stonePopup">
+
+    <div class="popup-content">
+
+        <img id="stoneImage">
+
+        <h2 id="stoneTitle">
+
+        </h2>
+
+        <p id="stoneText">
+
+        </p>
+
+        <button id="closeStonePopup">
+
+            Փակել
+
+        </button>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================
+        NAVIGATION
+========================= -->
+
+
+<nav class="navigation">
+
+
+<button class="active" data-page="focusPage">
+
+🌱
+<br>
+Ֆոկուս
+
+</button>
+
+
+
+<button data-page="levelPage">
+
+🏆
+<br>
+Մակարդակներ
+
+</button>
+
+
+
+<button data-page="mapPage">
+
+🗺️
+<br>
+Քարտեզ
+
+</button>
+
+
+
+<button data-page="gardenPage">
+
+🌳
+<br>
+Իմ այգին
+
+</button>
+
+
+</nav>
+
+</div>
+
+
+
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="js/app.js"></script>
+
+
+</body>
+
+</html>
