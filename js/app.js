@@ -576,7 +576,7 @@ function finishTree(){
     document
     .getElementById("successText")
     .textContent =
-    `Քո ${selectedTree.name}-ը ամբողջությամբ աճեց։ Շնորհավորում ենք 🌱`;
+    `Քո ${selectedTree.name}ն ամբողջությամբ աճեց։ Շնորհավորում ենք 🌱`;
 
 
 
