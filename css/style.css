@@ -1928,3 +1928,68 @@ to {
     }
 
 }
+/* ==========================
+   SMALL MOBILE FOCUS
+========================== */
+
+@media(max-width:400px){
+
+    .focus-box{
+
+        padding:15px;
+
+        border-radius:25px;
+
+        gap:10px;
+
+        min-height:300px;
+
+    }
+
+
+    .timer{
+
+        width:180px;
+
+        height:180px;
+
+    }
+
+
+    .timer svg{
+
+        width:180px;
+
+        height:180px;
+
+    }
+
+
+    .time{
+
+        font-size:34px;
+
+    }
+
+
+    #start{
+
+        width:85%;
+
+        padding:12px;
+
+        font-size:16px;
+
+        margin-top:10px;
+
+    }
+
+
+    .circle-bg,
+    .circle-progress{
+
+        stroke-width:12;
+
+    }
+
+}
