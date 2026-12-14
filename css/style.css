@@ -1876,5 +1876,85 @@ to {
     display:block;
 
 }
+/* MOBILE LAYOUT FIX */
+
+@media screen and (max-width: 600px) {
+
+    html, body {
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+    body {
+        padding-bottom: 130px;
+    }
+
+    .app {
+        width: 100%;
+        max-width: 430px;
+        margin: 0 auto;
+        padding: 16px 16px 160px;
+    }
+
+    .navigation {
+        position: fixed;
+        left: 50%;
+        bottom: calc(12px + env(safe-area-inset-bottom));
+        transform: translateX(-50%);
+
+        width: calc(100% - 28px);
+        max-width: 430px;
+
+        min-height: 75px;
+        padding: 10px 5px;
+
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+
+        z-index: 999999;
+    }
+
+    .navigation button {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        white-space: nowrap;
+    }
+
+    .navigation span {
+        margin-top: 4px;
+    }
+
+    #levelPage {
+        width: 100%;
+        margin-left: 0;
+        padding: 16px;
+    }
+
+    .focus-box {
+        width: 100%;
+        min-height: 0;
+    }
+
+    .timer {
+        width: min(220px, 70vw);
+        height: min(220px, 70vw);
+    }
+
+    .timer svg {
+        width: 100%;
+        height: 100%;
+    }
+
+    .time {
+        font-size: clamp(32px, 8vw, 45px);
+    }
+
+}
 
 
