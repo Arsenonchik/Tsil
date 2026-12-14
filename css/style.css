@@ -2011,3 +2011,12 @@ to {
     transform:rotate(-90deg);
 
 }
+@media(max-width:400px){
+
+    .timer{
+
+        width:180px;
+
+    }
+
+}
