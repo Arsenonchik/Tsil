@@ -1841,3 +1841,20 @@ to {
     overflow-y:auto;
 
 }
+#stoneImage {
+
+    width:100%;
+
+    max-width:650px;
+
+    max-height:500px;
+
+    object-fit:contain;
+
+    border-radius:30px;
+
+    display:block;
+
+    margin:auto;
+
+}
