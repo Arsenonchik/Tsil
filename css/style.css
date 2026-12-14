@@ -1932,63 +1932,59 @@ to {
    SMALL MOBILE FOCUS
 ========================== */
 
-@media(max-width:400px){
+/* ==========================
+   FIX SMALL SCREEN TIMER
+========================== */
+
+@media(max-width:430px){
 
     .focus-box{
 
+        width:100%;
         padding:15px;
-
-        border-radius:25px;
-
+        min-height:auto;
         gap:10px;
-
-        min-height:300px;
 
     }
 
 
     .timer{
 
-        width:180px;
+        width:190px !important;
+        height:190px !important;
 
-        height:180px;
+        display:flex;
+        justify-content:center;
+        align-items:center;
 
     }
 
 
     .timer svg{
 
-        width:180px;
-
-        height:180px;
+        width:190px !important;
+        height:190px !important;
 
     }
 
 
     .time{
 
-        font-size:34px;
+        font-size:32px !important;
 
     }
 
 
     #start{
 
-        width:85%;
+        width:90% !important;
+        max-width:220px;
 
         padding:12px;
 
         font-size:16px;
 
-        margin-top:10px;
-
-    }
-
-
-    .circle-bg,
-    .circle-progress{
-
-        stroke-width:12;
+        margin-top:5px;
 
     }
 
