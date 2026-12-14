@@ -756,12 +756,21 @@ to {
 
 .popup-content img {
 
+    width:100%;
+    max-width:600px;
+    height:420px;
 
-    width:120px;
+    object-fit:cover;
+
+    border-radius:30px;
+
+    margin:15px auto;
+
+    display:block;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.15);
 
 }
-
-
 
 
 
